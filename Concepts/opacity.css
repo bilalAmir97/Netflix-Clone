@@ -1,0 +1,37 @@
+button {
+  position: relative;
+  background: #e50914;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  margin: 10px;
+  cursor: pointer;
+}
+
+/* 🟢 Case 1: With opacity effect */
+.btn1::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid white;
+  opacity: 0;              /* hidden by default */
+  transition: 0.3s;        /* smooth fade-in */
+}
+.btn1:hover::after {
+  opacity: 1;              /* visible on hover */
+}
+
+/* 🔴 Case 2: Without opacity */
+.btn2::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid white; /* always visible */
+  transition: 0.3s;
+}
+.btn2:hover::after {
+  opacity: 1;              /* no visual change */
+}
+*{
+    background-color: black;
+}

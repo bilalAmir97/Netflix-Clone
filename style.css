@@ -1,0 +1,1074 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  background: #000;
+  font-family: "Poppins", sans-serif;
+  box-sizing: border-box;
+  overflow-x: hidden;
+
+}
+
+section {
+  display: block;
+  unicode-bidi: isolate;
+}
+
+
+.main {
+  background-image: url(/Assets/Images/bg.jpg);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  height: 100vh;
+  width: 100%;
+  position: relative;
+}
+
+
+
+.box {
+  height: 100vh;
+  width: 100%;
+  background-color: black;
+  opacity: 0.75;
+  position: absolute;
+  top: 0px;
+  left: 0px
+}
+
+nav {
+  max-width: 80vw;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 63px;
+  position: relative;
+  /* ensure it's above .box */
+  z-index: 10;
+}
+
+nav img {
+  width: 140px;
+  margin-top: 20px;
+  margin-left: 15px;
+}
+
+nav button {
+  background-color: #e50914;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  z-index: 10;
+  font-weight: 700;
+  margin-top: 15px;
+}
+
+nav button:hover {
+  background-color: #c11119
+}
+/* Small screens (mobiles) */
+
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  color: white;
+  gap: 23px;
+  position: relative;
+  height: calc(100% - 63px);
+  text-align: center;
+}
+
+.hero .headline-line1,
+.hero .headline-line2 {
+  /* font-family: "Martel Sans", sans-serif; */
+  font-family: "Helvetica Neue", "Segoe UI", Roboto, Ubuntu, sans-serif;
+  font-weight: 900;
+  font-size: 3.5em;
+  line-height: 0.9;
+}
+
+.hero> :nth-child(3) {
+  font-weight: 600;
+  font-size: 1.25em;
+}
+
+.hero> :nth-child(4) {
+  font-weight: 400;
+  font-size: 1em;
+}
+
+
+.hero-buttons{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  /* margin-top: 100px; */
+}
+
+.hero-buttons input {
+  width: 380px;
+  padding: 16px 20px;
+  font-size: 16px;
+  color: #fff;
+  background-color: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: calc(0.1875rem);
+  outline: none;
+  caret-color: rgb(255, 255, 255);
+}
+
+.hero-buttons input:focus {
+  border-color: #fff;
+  border-width: 2px;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+}
+
+.hero-buttons input::placeholder{
+  color: rgba(255, 255, 255, 0.747);
+  font-weight: 400;
+}
+
+.hero-buttons button {
+  background-color: #e50914;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.5em;
+  border: 0.0625rem solid rgba(0, 0, 0, 0);
+  border-radius: calc(0.1875rem);
+  padding: 10px 30px 10px 25px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  position: relative;
+  /* important for icon positioning */
+  font-family: inherit;
+}
+
+
+.hero-buttons button::after {
+  font-family: "Font Awesome 6 Free";
+  content: "\f054";
+  /* Unicode for fa-chevron-right */
+  font-weight: 900;
+  /* solid style */
+  display: inline-block;
+  margin-left: 15px;
+  padding-left: 4px;
+  /* 👈 adds inner breathing room */
+  font-size: 0.9em;
+  vertical-align: middle;
+  transition: transform 0.3s ease;
+}
+
+
+
+.hero-buttons button:hover {
+  background-color: #c11119;
+}
+
+.hero-buttons button:hover::after{
+  transform: translateX(5px);
+}
+
+.seperation {
+  height: 0.725vh;
+  background: linear-gradient(to right, rgba(33, 13, 22, 1) 16%, rgba(184, 40, 105, 1), rgba(229, 9, 20, 1), rgba(184, 40, 105, 1), rgba(33, 13, 22, 1) 84%);
+
+}
+
+.Carousel_Head {
+  margin-top: 50px;
+  position: relative;
+  left: 10vw;
+
+}
+
+.Carousel_Head>span>h2:first-child {
+  color: white;
+  font-size: 24px;
+  font-weight: 600;
+
+}
+
+
+.corousel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15vh;
+  /* padding: 0px 20px;; */
+}
+
+.carousel-container {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  width: 80%;
+  position: relative;
+  padding: 0 40px;
+  /* Add padding to make space for arrows */
+}
+
+.carousel {
+  display: flex;
+  transition: transform 0.5s ease;
+  margin-top: 30px;
+}
+
+.movie img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.arrow {
+  color: #fff;
+  font-size: 2rem;
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.arrow#left-arrow {
+  left: 10px;
+  /* Adjusted to be within the padding */
+}
+
+.arrow#right-arrow {
+  right: 10px;
+  /* Adjusted to be within the padding */
+}
+
+.carousel .movie {
+  position: relative;
+  margin: 0 10px;
+  width: 200px;
+  height: 300px;
+  border-radius: 10px;
+  background-color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 3rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+.preMore :first-child {
+  color: white;
+  font-size: 24px;
+  font-weight: 600;
+  position: relative;
+  left: 9vw;
+}
+
+.more .boxes {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.box1,
+.box2,
+.box3,
+.box4 {
+  min-height: 62vh;
+  width: 19vw;
+  border-radius: 22px;
+  color: white;
+  background: linear-gradient(149deg, #192247 0%, #210e17 96.86%);
+  padding: 25px 15px 25px 15px;
+  text-wrap: wrap;
+  margin-top: 20px;
+  position: relative;
+}
+
+
+.box1>span:nth-child(1),
+.box2>span:nth-child(1),
+.box3>span:nth-child(1),
+.box4>span:nth-child(1) {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+
+.box1> :nth-child(2),
+.box2> :nth-child(2),
+.box3> :nth-child(2),
+.box4> :nth-child(2) {
+  font-size: 16px;
+  padding-top: 20px;
+  font-weight: 400;
+  color: lightgray;
+}
+
+.box1 .icon,
+.box2 .icon,
+.box3 .icon,
+.box4 .icon {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+}
+
+.faq-headline {
+  color: white;
+  font-size: 24px;
+  font-weight: 600;
+  position: relative;
+  left: 9vw;
+  margin-top: 10vh;
+  margin-bottom: 10px;
+}
+
+.faq-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.faq-items:hover{
+  background-color: #444444;
+}
+.faq-items {
+  font-size: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #2d2d2d;
+  color: white;
+  padding: 1rem;
+  /* border-radius: 8px; */
+  min-width: 82vw;
+  margin: 0em auto;
+  cursor: pointer;
+}
+
+/* gpt cde */
+.faq-answer {
+  max-width: 82vw;
+  display: none;
+  background: #2d2d2d;
+  color: #fff;
+  font-size: 1.5rem;
+  padding: 1rem;
+  border-top: 1px solid #111;
+  min-width: 82vw;
+  margin: 0 auto;
+  transition: max-height 0.3s ease;
+  overflow: hidden;
+}
+
+.faq-items.active + .faq-answer {
+  display: block;
+}
+
+.faq-toggle {
+  font-size: 2rem;
+  transition: transform 0.2s;
+  user-select: none;
+}
+
+.faq-items.active .faq-toggle {
+  transform: rotate(45deg);
+}
+
+/* Ensure email section stacks children vertically */
+.email {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  margin: 5rem 0;
+}
+
+.email > div:first-child {
+  color: #fff;
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+/* Only target the email section's input and button */
+.buttons-email input {
+  width: 580px;
+  padding: 16px 24px;
+  font-size: 1rem;
+}
+
+.footer{
+  height: 80vh;
+}
+
+.footer-container {
+  width: 80%; /* 👈 same width jahan se footer links start hote hain */
+  margin: 0 auto; /* center main rakhne ke liye */
+}
+
+.footer-container a{
+  font-size: 0.875rem;
+  color:rgba(255, 255, 255, 0.7); 
+  /* text-decoration: none;   */
+}
+
+
+.footer-column{
+  display: flex;
+  justify-content: space-evenly;
+}
+.footer .contact-link {
+  display: inline-block;
+  font-size: 0.875rem;
+  margin-bottom: 30px;
+  margin-left: 100px;
+  color: rgba(255, 255, 255, 0.7);
+}
+.footer-column>ul>li{
+  margin: 10px 0;
+}
+.foot-end{
+  display: flex;
+  flex-direction: column;
+  width: 80%;
+  margin-left: 225px;
+  margin-top: 30px;
+}
+
+.foot-end span:nth-child(1){
+  font-size: 0.875rem;
+  margin: 5px 0;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.7);
+  padding-bottom: 20px;
+}
+.foot-end span:nth-child(2){
+  font-size: 0.8rem;
+  margin: 5px 0;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.5);
+}
+.foot-end span:nth-child(2) a{
+  color: rgb(68, 142, 244);
+  text-decoration: underline;
+}
+/* 📱 Small mobiles (max-width: 375px) - iPhone SE, Galaxy S8+ */
+@media only screen and (max-width: 375px) {
+  .main,
+  .box {
+    background-position: center top;
+    height: 65vh;
+  }
+
+  nav {
+    max-width: 95vw;
+    height: 45px;
+  }
+
+  nav img {
+    width: 70px;
+    margin-top: 8px;
+    margin-left: 10px;
+  }
+
+  nav button {
+    padding: 4px 8px;
+    font-size: 0.7rem;
+    margin-top: 8px;
+  }
+
+  .hero {
+    gap: 12px;
+    padding: 0 15px;
+  }
+
+  .hero .headline-line1,
+  .hero .headline-line2 {
+    font-size: 1em;
+    line-height: 0.9;
+  }
+
+  .hero > :nth-child(3) {
+    font-size: 0.9rem;
+  }
+
+  .hero > :nth-child(4) {
+    font-size: 0.8rem;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .hero-buttons input {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+
+  .hero-buttons button {
+    width: 100%;
+    font-size: 1.1em;
+    padding: 10px 18px;
+  }
+
+  .Carousel_Head {
+    left: 5vw;
+  }
+
+  .Carousel_Head > span > h2 {
+    font-size: 18px;
+  }
+
+  .corousel {
+    margin-bottom: 8vh;
+  }
+
+  .carousel-container {
+    width: 95%;
+    padding: 0 15px;
+  }
+
+  .carousel {
+    margin-top: 15px;
+  }
+
+  .movie {
+    width: 120px;
+    height: 180px;
+    margin: 0 3px;
+  }
+
+  .arrow {
+    font-size: 1.2rem;
+  }
+
+  .arrow#left-arrow {
+    left: 5px;
+  }
+
+  .arrow#right-arrow {
+    right: 5px;
+  }
+
+  .preMore :first-child {
+    font-size: 18px;
+    left: 5vw;
+  }
+
+  .more .boxes {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .box1,
+  .box2,
+  .box3,
+  .box4 {
+    min-height: 25vh;
+    width: 90vw;
+    padding: 18px 12px;
+  }
+
+  .box1 > span:nth-child(1),
+  .box2 > span:nth-child(1),
+  .box3 > span:nth-child(1),
+  .box4 > span:nth-child(1) {
+    font-size: 18px;
+  }
+
+  .box1 > :nth-child(2),
+  .box2 > :nth-child(2),
+  .box3 > :nth-child(2),
+  .box4 > :nth-child(2) {
+    font-size: 12px;
+    padding-top: 12px;
+  }
+
+  .box1 .icon,
+  .box2 .icon,
+  .box3 .icon,
+  .box4 .icon {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+  }
+
+  .faq-headline {
+    font-size: 18px;
+    left: 5vw;
+    margin-top: 6vh;
+    margin-bottom: 5px;
+  }
+
+  .faq-container {
+    gap: 0.5rem;
+  }
+
+  .faq-items {
+    font-size: 16px;
+    padding: 0.7rem;
+    min-width: 90vw;
+    margin: 0 auto;
+  }
+
+  .faq-answer {
+    max-width: 90vw;
+    padding: 0.7rem;
+    font-size: 1.1rem;
+    min-width: 90vw;
+    margin: 0 auto;
+  }
+
+  .email {
+    margin: 2.5rem 0;
+    padding: 0 15px;
+  }
+
+  .email > div:first-child {
+    font-size: 1rem;
+  }
+
+  .buttons-email input {
+    width: 100%;
+    padding: 10px 14px;
+  }
+
+  .buttons-email button {
+    width: 100%;
+    font-size: 1.1em;
+    padding: 10px 18px;
+  }
+
+  .footer {
+    height: auto;
+    padding: 15px 0;
+  }
+
+  .footer-container {
+    width: 95%;
+  }
+
+  .footer .contact-link {
+    margin-left: 0;
+    margin-bottom: 15px;
+  }
+
+  .footer-column {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .footer-column > ul {
+    margin: 0;
+  }
+
+  .foot-end {
+    width: 95%;
+    margin-left: 0;
+    margin-top: 15px;
+  }
+
+  .foot-end span:nth-child(1) {
+    margin: 3px 0;
+  }
+
+  .foot-end span:nth-child(2) {
+    margin: 3px 0;
+    font-size: 0.6rem;
+  }
+}
+
+/* 📱 Mobile (376px - 767px) */
+@media only screen and (min-width: 376px) and (max-width: 767px) {
+  .main,
+  .box {
+    background-position: center top;
+    height: 70vh;
+  }
+
+  nav {
+    max-width: 95vw;
+    height: 50px;
+  }
+
+  nav img {
+    width: 80px;
+    margin-top: 10px;
+    margin-left: 10px;
+  }
+
+  nav button {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    margin-top: 10px;
+  }
+
+  .hero {
+    gap: 15px;
+    padding: 0 20px;
+  }
+
+  .hero .headline-line1,
+  .hero .headline-line2 {
+    font-size: 2em;
+    line-height: 1;
+  }
+
+  .hero > :nth-child(3) {
+    font-size: 1rem;
+  }
+
+  .hero > :nth-child(4) {
+    font-size: 0.9rem;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hero-buttons input {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+
+  .hero-buttons button {
+    width: 100%;
+    font-size: 1.2em;
+    padding: 12px 20px;
+  }
+
+  .Carousel_Head {
+    left: 5vw;
+  }
+
+  .Carousel_Head > span > h2 {
+    font-size: 20px;
+  }
+
+  .corousel {
+    margin-bottom: 10vh;
+  }
+
+  .carousel-container {
+    width: 95%;
+    padding: 0 20px;
+  }
+
+  .carousel {
+    margin-top: 20px;
+  }
+
+  .movie {
+    width: 150px;
+    height: 225px;
+    margin: 0 5px;
+  }
+
+  .arrow {
+    font-size: 1.5rem;
+  }
+
+  .arrow#left-arrow {
+    left: 5px;
+  }
+
+  .arrow#right-arrow {
+    right: 5px;
+  }
+
+  .preMore :first-child {
+    font-size: 20px;
+    left: 5vw;
+  }
+
+  .more .boxes {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .box1,
+  .box2,
+  .box3,
+  .box4 {
+    min-height: 30vh;
+    width: 90vw;
+    padding: 20px 15px;
+  }
+
+  .box1 > span:nth-child(1),
+  .box2 > span:nth-child(1),
+  .box3 > span:nth-child(1),
+  .box4 > span:nth-child(1) {
+    font-size: 20px;
+  }
+
+  .box1 > :nth-child(2),
+  .box2 > :nth-child(2),
+  .box3 > :nth-child(2),
+  .box4 > :nth-child(2) {
+    font-size: 14px;
+    padding-top: 15px;
+  }
+
+  .box1 .icon,
+  .box2 .icon,
+  .box3 .icon,
+  .box4 .icon {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+  }
+
+  .faq-headline {
+    font-size: 20px;
+    left: 5vw;
+    margin-top: 8vh;
+    margin-bottom: 5px;
+  }
+
+  .faq-container {
+    gap: 0.5rem;
+  }
+
+  .faq-items {
+    font-size: 18px;
+    padding: 0.8rem;
+    min-width: 90vw;
+    margin: 0 auto;
+  }
+
+  .faq-answer {
+    max-width: 90vw;
+    padding: 0.8rem;
+    font-size: 1.2rem;
+    min-width: 90vw;
+    margin: 0 auto;
+  }
+
+  .email {
+    margin: 3rem 0;
+    padding: 0 20px;
+  }
+
+  .email > div:first-child {
+    font-size: 1rem;
+  }
+
+  .buttons-email input {
+    width: 100%;
+    padding: 12px 16px;
+  }
+
+  .buttons-email button {
+    width: 100%;
+    font-size: 1.2em;
+    padding: 12px 20px;
+  }
+
+  .footer {
+    height: auto;
+    padding: 20px 0;
+  }
+
+  .footer-container {
+    width: 95%;
+  }
+
+  .footer .contact-link {
+    margin-left: 0;
+    margin-bottom: 20px;
+  }
+
+  .footer-column {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .footer-column > ul {
+    margin: 0;
+  }
+
+  .foot-end {
+    width: 95%;
+    margin-left: 0;
+    margin-top: 20px;
+  }
+
+  .foot-end span:nth-child(1) {
+    margin: 5px 0;
+  }
+
+  .foot-end span:nth-child(2) {
+    margin: 5px 0;
+    font-size: 0.7rem;
+  }
+}
+
+/* 💻 Tablet (768px - 1024px) */
+@media only screen and (min-width: 768px) and (max-width: 1024px) {
+  .main,
+  .box {
+    background-position: center top;
+    height: 80vh;
+  }
+
+  nav {
+    max-width: 90vw;
+  }
+
+  nav img {
+    width: 100px;
+  }
+
+  nav button {
+    padding: 6px 12px;
+    font-size: 0.9rem;
+  }
+
+  .hero {
+    gap: 20px;
+  }
+
+  .hero .headline-line1,
+  .hero .headline-line2 {
+    font-size: 2.5em;
+  }
+
+  .hero-buttons input {
+    width: 300px;
+  }
+
+  .hero-buttons button {
+    font-size: 1.4em;
+  }
+
+  .carousel-container {
+    width: 90%;
+  }
+
+  .movie {
+    width: 180px;
+    height: 270px;
+  }
+
+  .more .boxes {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .box1,
+  .box2,
+  .box3,
+  .box4 {
+    min-height: 35vh;
+    width: 45vw;
+  }
+
+  .faq-items {
+    min-width: 85vw;
+    margin: 0 auto;
+  }
+
+  .faq-answer {
+    max-width: 85vw;
+    min-width: 85vw;
+    margin: 0 auto;
+  }
+
+  .buttons-email input {
+    width: 400px;
+  }
+
+  .footer-column {
+    gap: 30px;
+  }
+
+  .foot-end {
+    width: 90%;
+    margin-left: 50px;
+  }
+}
+
+/* 🖥️ Desktop (1025px+) */
+@media only screen and (min-width: 1025px) {
+  .main,
+  .box {
+    height: 100vh;
+    background-size: cover;
+  }
+
+  /* Ensure large screens maintain original layout */
+  .hero-buttons input {
+    width: 380px;
+  }
+
+  .carousel-container {
+    width: 80%;
+  }
+
+  .movie {
+    width: 200px;
+    height: 300px;
+  }
+
+  .more .boxes {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .box1,
+  .box2,
+  .box3,
+  .box4 {
+    min-height: 62vh;
+    width: 19vw;
+  }
+
+  .faq-items {
+    min-width: 82vw;
+    margin: 0 auto;
+  }
+
+  .faq-answer {
+    max-width: 82vw;
+    min-width: 82vw;
+    margin: 0 auto;
+  }
+
+  .buttons-email input {
+    width: 580px;
+  }
+
+  .footer-column {
+    justify-content: space-evenly;
+  }
+
+  .foot-end {
+    width: 80%;
+    margin-left: 225px;
+  }
+}

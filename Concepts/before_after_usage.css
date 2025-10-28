@@ -1,0 +1,67 @@
+/* 
+  h1::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: red;
+  margin: 6px auto 0;
+}
+  h1::before {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: red;
+
+} */
+
+/* Decorative line under heading */
+.title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: red;
+  margin: 6px auto 0;
+}
+
+/* Hover glow effect */
+.btn {
+  position: relative;
+  background: #e50914;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid white;
+  opacity: 0;
+  transition: 0.3s;
+}
+.btn:hover::after {
+  opacity: 1; /* white glow border appears */
+}
+
+/* Card shadow decoration */
+.card {
+  position: relative;
+  width: 200px;
+  padding: 20px;
+  margin-top: 20px;
+  background: #222;
+  color: white;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(255,255,255,0.1);
+  box-shadow: 0 0 20px rgba(255, 247, 3, 0.7);
+  z-index: -1; /* shadow behind */
+}
